@@ -888,6 +888,37 @@ export class AchiClient {
 
   // ── Financials ──────────────────────────────────────────────────────────
 
+  // ── Asset Library ───────────────────────────────────────────────────────
+
+  /** Search bought music, SFX and 3D assets: main results plus close matches. */
+  async searchLibrary(opts: {
+    q: string
+    kind?: string
+    ext?: string
+    pack?: string
+    loop?: boolean
+    minBpm?: number
+    maxBpm?: number
+    limit?: number
+    offset?: number
+    relatedLimit?: number
+  }) {
+    return this.json('/v1/library/search', {}, { ...opts, loop: opts.loop ? '1' : undefined })
+  }
+
+  async listLibraryPacks() {
+    return this.json('/v1/library/packs')
+  }
+
+  async getLibraryAsset(id: string) {
+    return this.json(`/v1/library/assets/${encodeURIComponent(id)}`)
+  }
+
+  /** One asset's bytes, pulled out of its pack zip by the server. */
+  async downloadLibraryAsset(id: string): Promise<ContentBytes> {
+    return this.bytes(await this.request(`/v1/library/assets/${encodeURIComponent(id)}/content`))
+  }
+
   async getFinancialsBook(opts: { teamId?: string } = {}) {
     return this.json('/v1/financials/book', {}, opts)
   }

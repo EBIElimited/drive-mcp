@@ -508,6 +508,21 @@ export class AchiClient {
         return this.bytes(resp, resp.headers.get('content-type') ? undefined : 'image/jpeg');
     }
     // ── Financials ──────────────────────────────────────────────────────────
+    // ── Asset Library ───────────────────────────────────────────────────────
+    /** Search bought music, SFX and 3D assets: main results plus close matches. */
+    async searchLibrary(opts) {
+        return this.json('/v1/library/search', {}, { ...opts, loop: opts.loop ? '1' : undefined });
+    }
+    async listLibraryPacks() {
+        return this.json('/v1/library/packs');
+    }
+    async getLibraryAsset(id) {
+        return this.json(`/v1/library/assets/${encodeURIComponent(id)}`);
+    }
+    /** One asset's bytes, pulled out of its pack zip by the server. */
+    async downloadLibraryAsset(id) {
+        return this.bytes(await this.request(`/v1/library/assets/${encodeURIComponent(id)}/content`));
+    }
     async getFinancialsBook(opts = {}) {
         return this.json('/v1/financials/book', {}, opts);
     }

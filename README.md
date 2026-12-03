@@ -135,6 +135,14 @@ Every tool carries a `title` and MCP `annotations` (`readOnlyHint` for list/get/
 | `create_task` / `update_task` / `complete_task` / `delete_task` | Add, edit (status, due date, assignee, waiting on, link, move space), finish, remove |
 | `create_task_list` / `update_task_list` | Group tasks in a space; rename or archive a list |
 
+### Asset Library
+
+| Tool | What it does |
+|---|---|
+| `search_asset_library` | Search bought SFX, music and 3D by words. Check it before generating any. Main results plus close matches |
+| `list_asset_packs` | Packs with file counts, kinds, vendor, licence |
+| `save_library_asset` | Pull one file out of its pack zip and save it to disk |
+
 ### Contracts
 
 | Tool | What it does |
